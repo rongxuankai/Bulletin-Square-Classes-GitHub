@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.aux
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+supplement/actual-output.txt

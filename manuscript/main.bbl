@@ -1,0 +1,47 @@
+\begin{thebibliography}{1}
+\newcommand{\enquote}[1]{`#1'}
+
+\bibitem{BM}
+A.~Bremner and A.~Macleod.
+\newblock \enquote{An unusual cubic representation problem}.
+\newblock {\em Ann. Math. Inform.\/} {\bf 43} (2014), 29--41.
+
+\bibitem{corr}
+A.~Bremner and A.~Macleod.
+\newblock \enquote{Corrigendum: An unusual cubic representation problem}.
+\newblock {\em Ann. Math. Inform.\/} {\bf 62} (2025), 26--27.
+
+\bibitem{sieve}
+N.~Bruin and M.~Stoll.
+\newblock \enquote{The {Mordell--Weil} sieve: proving non-existence of rational
+  points on curves}.
+\newblock {\em LMS J. Comput. Math.\/} {\bf 13} (2010), 272--306.
+
+\bibitem{clark}
+P.~L. Clark.
+\newblock \enquote{An \lq anti-{Hasse} principle\rq{} for prime twists}.
+\newblock {\em Int. J. Number Theory\/} {\bf 4} (2008), 627--637.
+
+\bibitem{mean}
+D.~Loughran and L.~Matthiesen.
+\newblock \enquote{Frobenian multiplicative functions and rational points in
+  fibrations}.
+\newblock {\em J. Eur. Math. Soc.\/} {\bf 26} (2024), 4779--4830.
+
+\bibitem{extension}
+{Nguy{\~{\^e}}n Duy T{\^a}n} and {Nguyen Xuan Tho}.
+\newblock \enquote{An extension of {Bremner} and {Macleod}'s theorem}.
+\newblock {\em Rocky Mountain J. Math.\/} {\bf 54} (2024), 885--893.
+
+\bibitem{sextic}
+{Nguyen Ngoc Dong Quan}.
+\newblock \enquote{The {Hasse} principle for certain hyperelliptic curves and
+  forms}.
+\newblock {\em Q. J. Math.\/} {\bf 64} (2013), 253--268.
+
+\bibitem{tho}
+{Nguyen Xuan Tho}.
+\newblock \enquote{Counterexamples to the {Hasse} principle in families}.
+\newblock {\em Bull. Aust. Math. Soc.\/} {\bf 106} (2022), 18--27.
+
+\end{thebibliography}

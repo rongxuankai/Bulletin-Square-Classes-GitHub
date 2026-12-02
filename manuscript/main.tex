@@ -1,0 +1,420 @@
+% Prepared from the Bulletin's official bamstemplate.tex.
+\documentclass[plain]{baustms}
+\usepackage{booktabs,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{inkblue}{RGB}{34,83,111}
+\definecolor{rust}{RGB}{156,67,31}
+\citesort
+\theoremstyle{cupthm}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\ord}{ord}
+% The official class otherwise prints a submission claim and dummy DOI.
+\makeatletter
+\renewcommand{\@mainheadline}{\gdef\@mymainhead{\footnotesize\itshape
+Manuscript prepared for the Bulletin of the Australian Mathematical Society}\setcounter{page}{1}}
+\makeatother
+\begin{document}
+\runningtitle{Square classes on the Bremner--Macleod cubic}
+\title{Square classes on the Bremner--Macleod cubic and the Hasse principle}
+\author[1]{Xuankai Rong}
+\address[1]{Shijiazhuang Tiedao University, Shijiazhuang, China\email{rxuan894@gmail.com}}
+\authorheadline{X. Rong}
+\begin{abstract}
+For a positive rational solution of the Bremner--Macleod cubic, no product
+of two coordinates is a square or twice a square. More generally, four primes
+give an explicit set of prime square classes of relative density $13/16$
+which no such product represents. For the resulting sextics with weights
+$(1,1,d)$ and $(1,2,d)$ we determine exactly which positive squarefree
+parameters give failures of the Hasse principle. Among primes the densities
+are $3/64$ and $3/16$. For all odd squarefree parameters the counting
+functions have logarithmic exponents $-3/8$ and $-1/4$. A local criterion
+valid for every positive middle weight explains the change of exponent.
+\end{abstract}
+\classification[2020]{Primary 14G05; Secondary 11D41, 11G05, 11N37}
+\keywords{Hasse principle, plane sextic, square class, elliptic curve, Mordell--Weil sieve}
+\maketitle
+
+\section{Square classes and two families of sextics}
+Bremner and Macleod \cite{BM,corr} studied the positive integer solutions of
+\begin{equation}\label{eq:cubic}
+  \frac{a}{b+c}+\frac{b}{c+a}+\frac{c}{a+b}=4 .
+\end{equation}
+There are infinitely many primitive positive solutions. Can two coordinates
+have the same square class? Write $\Q^{\times2}$ for the nonzero rational squares.
+
+\begin{thm}\label{thm:sq}
+For every positive rational solution of \eqref{eq:cubic}, none of $ab,bc,ca$
+belongs to $\Q^{\times2}\cup 2\Q^{\times2}$.
+\end{thm}
+
+Put $s=a+b+c$, $t=ab+bc+ca$, $u=abc$ and $F(a,b,c)=s^3-6st+7u$.
+Clearing denominators in \eqref{eq:cubic} gives $F=0$. For $k\in\Z_{>0}$ and
+$d\in\Z_{>0}$ define the projective curve
+\[
+                     C_{k,d}:\quad F(x^2,ky^2,dz^2)=0 .
+\]
+Scaling coordinates over $\overline{\Q}$ identifies all these curves. Over
+$\Q$, a point off the axes forces $ab\in k\Q^{\times2}$ on the cubic.
+Write $\chi_p(n)=(n/p)$ for the Legendre symbol at an odd prime $p$.
+
+\begin{thm}\label{thm:prime}
+There is an explicit set $S$ of primes of relative natural density $13/16$
+such that for every $\ell\in S$, no coordinate product of a positive
+rational solution of \eqref{eq:cubic} belongs to $\ell\Q^{\times2}$.
+Consequently $C_{\ell,d}(\Q)=\varnothing$ for every positive $d$.
+One may take the primes $\ell\notin\{19,29,181,389\}$ satisfying
+at least one of
+\[
+ \chi_{181}(\ell)=-1,\quad \chi_{389}(\ell)=-1,\quad
+ \chi_{19}(\ell)=\chi_{29}(\ell)=1.
+\]
+\end{thm}
+
+Here $13/16$ counts the classes excluded by these four primes. To pass from
+global insolubility to a failure of the Hasse principle one must determine
+local solubility as well. We do this for $k=1$ and $2$.
+
+\begin{thm}\label{thm:class}
+For $k\in\{1,2\}$ and every $d>0$, $C_{k,d}$ is a smooth plane sextic of genus ten with no rational points.
+For odd positive squarefree $d$, it has points over every completion of $\Q$
+precisely under the following conditions.
+\begin{enumerate}[(i)]
+\item For $k=1$, every prime factor of $d$ is congruent to $1,5,13,17$ or
+$23$ modulo $24$, and $\chi_3(d)=\chi_{11}(d)=\chi_{19}(d)=\chi_{31}(d)=-1$.
+\item For $k=2$, no prime factor of $d$ is congruent to $5$ or $7$ modulo
+$24$, and $d\equiv3\bmod4$, $\chi_{31}(d)=-1$.
+\end{enumerate}
+\end{thm}
+
+\begin{thm}\label{thm:count}
+Let $N_k(X)$ count the odd positive squarefree $d\le X$ for which $C_{k,d}$
+violates the Hasse principle. The least such parameters are $29$ and $3$,
+respectively. Among all primes the relative natural densities are $3/64$ and
+$3/16$, respectively. For some $c_1,c_2>0$,
+\[
+ N_1(X)\sim c_1X(\log X)^{-3/8},\qquad
+ N_2(X)\sim c_2X(\log X)^{-1/4}.
+\]
+\end{thm}
+
+A related weighting, with coefficients in the numerators of
+\eqref{eq:cubic}, was studied in \cite{extension}. Positive-density families
+of prime twists violating the Hasse principle occur in Clark's anti-Hasse
+theorem \cite{clark}, and ternary sextic counterexamples occur in
+\cite{sextic}. For two families of diagonal quartic surfaces,
+Nguyen Xuan Tho \cite{tho} exhibited Brauer--Manin obstructions.
+Here a sieve on one elliptic quotient controls the middle weight uniformly
+in $d$. For $k=1,2$ the two different exponents can be read from the
+splitting of the axis polynomial modulo primes dividing $d$.
+
+\section{The common elliptic quotient}
+In the coordinates of \cite[Section~2]{BM}, the cubic $F=0$ has elliptic model
+\begin{equation}\label{eq:ell}
+ E:\quad Y^2=X^3+109X^2+224X,\qquad E(\Q)=\Z G\oplus\langle T\rangle ,
+\end{equation}
+where $G=(-4,28)$ and $T=(56,728)$ has order six
+\cite[Remarks 2.2, 2.3 and 2.5]{BM}. The inverse projective linear
+transformation sends an affine point to
+\begin{equation}\label{eq:map}
+ (a:b:c)=(56-X+Y:56-X-Y:-56-12X)
+\end{equation}
+and sends $O$ to $(1:-1:0)$. Its determinant is $-1456$.
+For a positive solution of \eqref{eq:cubic}, $c/(a+b)<4$, whence
+\[
+                         X=-28\,\frac{a+b+2c}{6(a+b)-c}<0.
+\]
+The cubic on the right of \eqref{eq:ell} has three real roots, the largest
+being zero. Thus $P$ and $G$ lie on the bounded component of $E(\R)$, while
+$T$ lies on the identity component. The component group has order two,
+so in $P=mG+jT$ the integer $m$ is odd. Figure~\ref{fig:real} shows the
+stronger positivity condition on the oval. There $a+b=112-2X>0$,
+$c=-56-12X$, and $ab=(4-X)(X^2+112X+784)$ in \eqref{eq:map};
+hence one needs both $X<-14/3$ and $X^2+112X+784>0$.
+
+\begin{figure}[ht]
+\centering\input{real-locus}
+\caption{The real locus of \eqref{eq:ell}, with $X$ horizontal and $Y$ vertical. Heavy curves give positive triples;
+hollow endpoints on them are excluded. The detail at the right shows $G$
+on the oval but outside the positive locus. The plotting code was prepared with Codex.}\label{fig:real}
+\end{figure}
+
+\begin{proof}[Proof of the square-class assertions]
+Apply \eqref{eq:map} at $19,29,181,389$, where its determinant is
+a unit. Rescaling a projective representative multiplies $ab$ by a square.
+If $ab$ is a rational square, its reduction in primitive coordinates is a
+square or zero. Table~\ref{tab:sq} gives the torsion classes $J_p$ for which
+at least one odd $m$ passes this test. A global point requires a single $j$
+in $J_{19}\cap J_{29}$, which is empty.
+
+For clarity, the affine formula is used only away from $O$. At $19$ the
+two order-six subgroups meet in $\{O,(0,0)\}$: their order-three
+generators $2\overline G=(1,12)$ and $2\overline T=(4,14)$ have distinct
+$x$-coordinates, and $3\overline G=3\overline T=(0,0)$. For odd $m$ the
+sum reduces to $O$ exactly when $m\equiv j\equiv3\pmod6$. Its image
+$(1:-1:0)$ contributes $ab=-1\equiv18$ in the last column of
+Table~\ref{tab:sq}. At $29,181,389$ the orders of $\overline G$ are
+$4,16,12$. An odd multiple retains the full $2$-part of its order, which
+is divisible by four, whereas $j\overline T$ has order dividing six.
+
+\begin{table}[ht]
+\centering\small
+\caption{The residues of $ab$ for odd $m$ and $P=mG+jT$, using \eqref{eq:map}.
+Columns with identical sets are grouped.}\label{tab:sq}
+\begin{tabular}{@{}rrlcccc@{}}
+\toprule
+$p$ & $\ord(\overline G)$ & $J_p$ & $j=0$ & $j=1,5$ & $j=2,4$ & $j=3$\\ \midrule
+19 & 6 & $\{0,1,5\}$ & $1,4$ & $0,7,13$ & $2,3,18$ & $12,18$\\
+29 & 4 & $\{2,3,4\}$ & $3$ & $11,14$ & $4,26$ & $23$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The same disjointness excludes $ab\in\ell\Q^{\times2}$ whenever
+$\chi_{19}(\ell)=\chi_{29}(\ell)=1$. At $p=181,389$ the orders of
+$\overline G$ are $16,12$, respectively. Substitution of
+$m=1,3,\ldots,\ord(\overline G)-1$ and $0\le j<6$ into \eqref{eq:map}
+gives the following sets for $ab$:
+\[
+\begin{array}{r|l}
+181&5,38,60,75,79,82,87,101,102,132,137,176\\
+389&86,87,93,99,187,304 .
+\end{array}
+\]
+Every entry is a nonzero square at its prime. Thus $\chi_p(\ell)=-1$
+at either prime excludes $ab\in\ell\Q^{\times2}$; in particular
+$\chi_{389}(2)=-1$. All lists use only the chord-and-tangent law, and
+permuting the coordinates gives the same restrictions on $bc$ and $ca$.
+For primes outside the four moduli, the four quadratic signs are
+independent and equidistributed by the Chinese remainder theorem and
+the prime number theorem in arithmetic progressions. Avoiding the three
+listed conditions has density $(1/2)(1/2)(3/4)=3/16$.
+\end{proof}
+
+The map $\pi:C_{k,d}\to E$ sends $(x:y:z)$ to $(x^2:ky^2:dz^2)$ on
+the cubic. The coordinate vertices miss the cubic. Each coordinate line
+meets it transversely, since
+\begin{equation}\label{eq:axis}
+                 F(a,b,0)=(a+b)(a^2-4ab+b^2)
+\end{equation}
+has three distinct roots. Squaring is étale away from the axes, and
+transversality gives smoothness above the axes. The plane genus formula
+gives genus ten. The sign changes modulo simultaneous negation form the
+group of this degree-four cover. The intermediate curve $D_{ab}$ retaining
+$x/y$ adjoins $\sqrt{ka/b}$ to $\Q(E)$. The function $a/b$ has three
+simple zeros and three simple poles, so Riemann--Hurwitz gives genus four.
+The other two ratios give the two remaining intermediate curves.
+
+A rational point of $C_{k,d}$ with $xyz\ne0$ gives a positive solution
+with $ab=k(xy)^2$. This contradicts the square-class assertions for
+$k=1,2$ or $k\in S$. On an axis the two remaining weighted coordinates
+would have positive rational ratio $-1$ or $2\pm\sqrt3$ by \eqref{eq:axis}.
+The coordinate vertices miss the curve as well. This proves all the asserted
+global obstructions.
+
+\section{Local solubility}
+All the curves have positive real points: at $(a,b,c)=(h,1,1)$, the left
+side of \eqref{eq:cubic} is $h/2+2/(h+1)$, which attains $4$ for some
+$h>1$. In the local arguments below, a point on an axis suffices. On a
+smooth curve over a local field every neighbourhood of a point contains
+points off any prescribed finite set, including the vanishing denominators.
+
+\begin{lem}\label{lem:axisprime}
+Fix a positive integer $k$. For primes $p\nmid6k$ put
+\[
+ B_k(p):\quad \chi_p(-k)=1 \quad\hbox{or}\quad
+                  \chi_p(2k)=\chi_p(3)=1 .
+\]
+If $v_p(d)=1$, then $C_{k,d}(\Q_p)\ne\varnothing$ exactly when $B_k(p)$
+holds. As $p$ varies, $B_k(p)$ has prime density $3/4$ for
+$k\in2\Q^{\times2}\cup6\Q^{\times2}$ and $5/8$ for every other positive
+integer $k$.
+\end{lem}
+\begin{proof}
+In a primitive $p$-adic triple $x,y$ cannot both be divisible by $p$:
+$(dz^2)^3$ would be the unique term of least valuation. Reducing
+\eqref{eq:axis} then forces both to be units. The ratio $r=x/y$ satisfies
+\[
+             (r^2+k)(r^4-4kr^2+k^2)=0\pmod p.
+\]
+The first factor gives the test on $-k$. For a root of the second,
+$(r-k/r)^2=2k$ and $(r+k/r)^2=6k$. This gives both remaining signs.
+Conversely the first test gives the axis point $(\sqrt{-k}:1:0)$.
+Under the second test put $r=(\sqrt{6k}+\sqrt{2k})/2$ over $\Q_p$;
+then $(r:1:0)$ is an axis point.
+
+The negative class of $-k$ is independent of the positive square classes
+of $2k$ and $3$. The latter are independent unless $2k$ or $6k$ is a
+rational square. In the independent case the three signs are equidistributed
+(as quadratic characters of a common residue modulus), giving density
+$1/2+(1/2)(1/4)=5/8$. In the dependent case the two positive signs are
+simultaneously $+1$ precisely when $\chi_p(3)=1$, giving
+$1/2+(1/2)(1/2)=3/4$.
+\end{proof}
+
+\begin{lem}\label{lem:local}
+For primes $p\equiv3\bmod4$, the curve $C_{1,1}$ has a $\Q_p$-point
+except at $3,11,19,31$.
+\end{lem}
+\begin{proof}
+For $p>397$ the model \eqref{eq:ell} has good reduction, since its
+discriminant is $16\cdot224^2(109^2-896)=2^{14}\cdot5\cdot7^2\cdot13^3$. The map \eqref{eq:map} remains
+invertible, and \eqref{eq:axis} has distinct roots. The sextic therefore
+has smooth reduction. Hasse--Weil gives at least $p+1-20\sqrt p>0$
+points over $\F_p$, and Hensel's lemma lifts a point.
+For the remaining primes a finite calculation suffices. By symmetry one
+can normalize a nonzero coordinate to $1$. Set $H(x,y)=F(x^2,\,y^2,\,1)$. The
+following loop computes both obstructions and lifting witnesses in $\F_p$:
+\begin{center}\small
+\begin{tabular}{@{}l@{}}
+For each prime $p\le397$ with $p\equiv3\bmod4$, set $A=B=0$.\\
+For $0\le x\le y\le(p-1)/2$ with $H(x,y)=0$, set $A=1$.\\
+\quad If $(H_x,H_y)\ne(0,0)$, set $B=1$ and stop the inner loop.\\
+\end{tabular}
+\end{center}
+The primes with $A=0$ are $3,11,19,31$; none has $A=1$ and $B=0$.
+The range uses sign changes and the interchange of $x$ and $y$.
+\end{proof}
+
+\begin{proof}[Local part of Theorem~\ref{thm:class}]
+Let $p$ be odd with $p\nmid d$. For $p\equiv1\bmod4$ two unit weights
+share a square class, so their weighted squares can be chosen to cancel.
+For $p\equiv3\bmod4$, two weights in distinct classes likewise give a
+cancelling pair. In either case \eqref{eq:axis} gives an axis point.
+When all three classes agree, the curve is locally isomorphic to $C_{1,1}$.
+For $k=1$ this gives the four Legendre tests at primes not dividing $d$.
+For $k=2$, $-2$ is a square at $3,11,19$, and only $31$ requires
+$\chi_{31}(d)=-1$.
+
+For $p\mid d$, $p>3$, Lemma~\ref{lem:axisprime} and quadratic
+reciprocity give precisely the classes $1,5,13,17,23\bmod24$ at $k=1$
+and $1,11,13,17,19,23\bmod24$ at $k=2$. If $3\mid d$, the
+same valuation argument forces $x,y$ to be units. At $k=1$ the axis
+polynomial has no unit root modulo three, while at $k=2$ one may take
+$(\sqrt{-2}:1:0)$. In particular, divisibility of $d$ by one of its
+required nonresidue moduli is excluded in each family.
+
+Finally, represent the odd $2$-adic square classes by $1,3,5,7$. Put
+$f=F(x^2,ky^2,dz^2)$, $v=v_2(f)$ and $e=\min_i v_2(\partial_i f)$.
+The entries in Table~\ref{tab:two} satisfy $v>2e$, so Hensel's lemma
+applies with two coordinates fixed. For $(k,d)=(2,7)$ take
+$(\sqrt{-7}:0:1)$. For $(2,1)$ and $(2,5)$ the substitutions
+$x^2,y^2,z^2\in\{0,1,4,9\}$ with at least one odd entry give no zero
+modulo $16$. This proves both criteria.
+\end{proof}
+
+\begin{table}[ht]
+\caption{Integral witnesses for the soluble $2$-adic classes requiring a lift.}
+\label{tab:two}\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$(k,d)$ & $(1,1)$ & $(1,3)$ & $(1,5)$ & $(1,7)$ & $(2,3)$\\ \midrule
+$(x,y,z)$ & $(1,2,3)$ & $(1,1,1)$ & $(1,1,2)$ & $(1,1,1)$ & $(1,2,3)$\\
+$(v,e)$ & $(5,2)$ & $(6,2)$ & $(8,2)$ & $(5,2)$ & $(5,2)$\\ \bottomrule
+\end{tabular}
+\end{table}
+
+The odd squarefree normalization also describes the other positive
+parameters. Absorb square factors in $z$. For $k=1$, even squarefree
+$d$ gives $2,6,10,14\bmod16$; the same primitive test excludes all four.
+For $k=2$, writing $d=2e$ with $e$ odd, the substitution
+$(x:y:z)\mapsto(y:x/2:z)$ identifies $C_{2,2e}$ with $C_{2,e}$.
+
+\section{A one-prime certificate}
+For $C_{2,3}$ both local solubility and global insolubility have short
+independent certificates. The three axis points
+\[
+ (1+\sqrt3:1:0),\qquad(\sqrt{-2}:1:0),\qquad(0:\sqrt{-6}:2)
+\]
+handle every $p\nmid6$, since the three radicands multiply to $36$ and
+at least one is a square in $\Q_p$. At $3$ take $\sqrt{-2}$; at $2$
+use Table~\ref{tab:two}.
+
+At $47$ one finds $\#E(\F_{47})=48$, $\ord(\overline G)=12$ and
+$\overline T=10\overline G$. Thus $\langle\overline G\rangle$ is the
+entire image of $E(\Q)$. A point $(a:b:c)$ of the reduced cubic lifts to
+$C_{2,3}(\F_{47})$ exactly when $2ab,3ac,6bc$ are squares or zero: after
+scaling any nonzero weighted coordinate to a square of the required class,
+these tests fix the classes of the others. Figure~\ref{fig:sieve} gives
+the test on all four cosets. The $21$ liftable points miss the image of
+$E(\Q)$. Thus the Mordell--Weil sieve \cite{sieve} gives a global
+obstruction at a prime where the sextic itself has local points.
+
+\begin{figure}[ht]
+\centering\input{sieve}
+\caption{Each row is a coset in $E(\F_{47})$. Squares mark reductions of
+rational points, filled circles mark liftable points, and open circles mark
+the remaining points. The TikZ diagram was prepared with Codex from the coset enumeration.}\label{fig:sieve}
+\end{figure}
+
+\section{Counting the parameters}
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+The criteria up to $29$ give the asserted minima. Away from the primes
+dividing the moduli, prime parameters in family one must lie in
+$5,17,23\bmod24$ and be nonsquares at $11,19,31$. In family two they
+must lie in $11,19,23\bmod24$ and be nonsquares at $31$. The Chinese
+remainder theorem and the prime number theorem in arithmetic progressions
+give densities $(3/8)2^{-3}$ and $(3/8)2^{-1}$.
+
+Let $\mathcal P_1$ consist of primes in $1,5,13,17,23\bmod24$ and
+$\mathcal P_2$ of $3$ and the primes in $1,11,13,17,19,23\bmod24$.
+Let $h_k$ indicate the squarefree integers supported on $\mathcal P_k$.
+Write $\chi_{-4}(n)=(-1)^{(n-1)/2}$ for odd $n$ and $\chi_{-4}(n)=0$
+for even $n$. This is the nonprincipal Dirichlet character modulo four.
+Set
+\[
+ \mathcal X_1=\{\chi_3,\chi_{11},\chi_{19},\chi_{31}\},\qquad
+ \mathcal X_2=\{\chi_{-4},\chi_{31}\}.
+\]
+The characters are nonzero on their respective supports. Hence $N_k$
+sums the indicator
+\[
+       2^{-|\mathcal X_k|}h_k(n)\prod_{\chi\in\mathcal X_k}(1-\chi(n)).
+\]
+On expansion the untwisted term $h_k$ has prime mean $\alpha_k$, where
+$\alpha_1=5/8$ and $\alpha_2=3/4$ are the densities in
+Lemma~\ref{lem:axisprime}. For $k=1$, twisting by $\chi_3$ alone
+gives mean $-1/8$. Every product containing a character modulo $11,19$
+or $31$ has mean zero by the Chinese remainder theorem. For $k=2$ the
+six allowed classes split equally modulo four and $\chi_{31}$ is
+independent, so each nontrivial twist has mean zero. Each summand before its scalar coefficient is a multiplicative
+function $\rho=h_k\chi$ with $|\rho(n)|\le1$ and $\rho(p^\nu)=0$ for
+$\nu\ge2$. Its prime values depend only on the Frobenius class in a cyclotomic
+extension away from the finitely many primes dividing the modulus. Thus
+\cite[Definition~2.6]{mean} holds for every $0<\varepsilon<1$, with prime-power
+bound $H=1$. Write $\beta$ for its prime mean. By \cite[Lemma~2.8]{mean},
+each nontrivial term contributes
+\[
+ O\bigl(X(\log X)^{\beta-1}\bigr)
+       =o\bigl(X(\log X)^{\alpha_k-1}\bigr),
+\]
+since $\beta<\alpha_k$. The untwisted $h_k$ is nonnegative and
+$\alpha_k>0$, so the same lemma gives a positive leading constant.
+\end{proof}
+
+Thus the prime densities differ by a factor of four, while
+$N_2(X)/N_1(X)\sim(c_2/c_1)(\log X)^{1/8}$. At $X=10^6$ the criteria
+give $7616$ and $46774$ parameters, including $3683$ and $14785$ primes.
+
+\medskip
+\noindent\textit{Computational supplement.}
+The accompanying \texttt{verify.py}, written with Codex assistance, uses
+exact integer and rational arithmetic. It enumerates finite-field multiples,
+cross-checks the four prime reductions using rational multiples, and
+reproduces the local tests, Figure~\ref{fig:sieve} and the counts above.
+The supplement includes the expected output.
+
+\ack
+OpenAI's Codex (GPT-6, accessed through ChatGPT on 1--2 December 2026)
+assisted with formulating the square-class restrictions, constructing their
+proofs and drafting the text. The author is responsible for the arguments,
+computations and presentation.
+
+\bibliographystyle{srtnumbered}
+\bibliography{references}
+\end{document}

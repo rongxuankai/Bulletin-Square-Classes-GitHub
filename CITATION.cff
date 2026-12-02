@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "To cite this manuscript and its computational supplement, please use the following metadata."
+type: software
+title: "Square classes on the Bremner–Macleod cubic and the Hasse principle: manuscript and computational supplement"
+authors:
+  - family-names: "Rong"
+    given-names: "Xuankai"
+    affiliation: "Shijiazhuang Tiedao University"
+    email: "rxuan894@gmail.com"
